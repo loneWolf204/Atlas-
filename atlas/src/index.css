@@ -1,0 +1,161 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..900&family=Spline+Sans:wght@300..700&family=JetBrains+Mono:wght@400;500;700&display=swap");
+@import "tailwindcss";
+
+:root {
+  --bg: 247 247 245;
+  --fg: 20 20 20;
+  --muted: 106 106 106;
+  --card: 252 252 251;
+  --stroke: 215 215 210;
+  --accent: 28 166 155;
+  --sand: 235 222 200;
+  --shadow: 10 10 10;
+}
+
+@theme {
+  --font-sans: "Spline Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Custom variables mapping */
+  --color-bg: rgb(var(--bg));
+  --color-fg: rgb(var(--fg));
+  --color-muted: rgb(var(--muted));
+  --color-card: rgb(var(--card));
+  --color-stroke: rgb(var(--stroke));
+  --color-accent: rgb(var(--accent));
+  --color-sand: rgb(var(--sand));
+
+  /* Overwrite Tailwind Slate palette representing the brand warm cream aesthetic (Light Mode) */
+  --color-slate-950: rgb(247, 247, 245);          /* Background */
+  --color-slate-900: rgb(242, 242, 238);          /* Card/Section background */
+  --color-slate-800: rgb(215, 215, 210);          /* Borders & subtle lines */
+  --color-slate-700: rgb(180, 180, 175);          /* Muted items border or strong line */
+  --color-slate-600: rgb(140, 140, 135);          /* Muted text heavy */
+  --color-slate-500: rgb(106, 106, 106);          /* Muted text standard */
+  --color-slate-400: rgb(80, 80, 80);            /* Body copy mid */
+  --color-slate-300: rgb(60, 60, 60);            /* Dark accents */
+  --color-slate-200: rgb(40, 40, 40);            /* Charcoal body text */
+  --color-slate-100: rgb(20, 20, 20);            /* Near Black primary headings */
+  --color-slate-50: rgb(255, 255, 255);          /* Pure white inside elements */
+
+  /* Overwrite Emerald for Operator highlights and buttons to map to the deep teal accent */
+  --color-emerald-500: rgb(28, 166, 155);
+  --color-emerald-600: rgb(20, 136, 127);
+  --color-emerald-700: rgb(15, 110, 103);
+  --color-emerald-400: rgb(50, 196, 183);
+  --color-emerald-950: rgb(242, 242, 238);
+  --color-emerald-900: rgb(238, 238, 234);
+
+  /* Overwrite Amber for Sights Marketplace theme accents */
+  --color-amber-500: rgb(28, 166, 155);
+  --color-amber-600: rgb(20, 136, 127);
+  --color-amber-700: rgb(15, 110, 103);
+  --color-amber-400: rgb(50, 196, 183);
+  --color-amber-950: rgb(242, 242, 238);
+  --color-amber-900: rgb(238, 238, 234);
+
+  /* Overwrite Yellow / Gilded details to use teal accent */
+  --color-yellow-500: rgb(28, 166, 155);
+}
+
+/* Slick Dark Theme Overrides */
+html.dark {
+  color-scheme: dark;
+
+  --bg: 10 15 26;
+  --fg: 240 244 250;
+  --muted: 148 163 184;
+  --card: 18 24 38;
+  --stroke: 36 47 68;
+  --accent: 45 212 191;
+
+  --color-slate-950: rgb(10, 15, 26);          /* Dark background canvas */
+  --color-slate-900: rgb(18, 24, 38);          /* Dark Card/Surface background */
+  --color-slate-800: rgb(34, 45, 66);          /* Dark Borders & subtle dividers */
+  --color-slate-700: rgb(50, 64, 90);          /* Medium dark border */
+  --color-slate-600: rgb(100, 116, 139);        /* Muted text heavy */
+  --color-slate-500: rgb(148, 163, 184);        /* Muted text standard */
+  --color-slate-400: rgb(180, 192, 210);        /* Body copy mid */
+  --color-slate-300: rgb(215, 225, 240);        /* Light gray accents */
+  --color-slate-200: rgb(238, 242, 250);        /* Crisp light text */
+  --color-slate-100: rgb(255, 255, 255);        /* Pure White primary headings */
+  --color-slate-50: rgb(24, 32, 50);           /* Card popover / inner highlight */
+
+  --color-emerald-500: rgb(45, 212, 191);
+  --color-emerald-600: rgb(20, 184, 166);
+  --color-emerald-700: rgb(13, 148, 136);
+  --color-emerald-400: rgb(94, 234, 212);
+  --color-emerald-950: rgb(13, 22, 33);
+  --color-emerald-900: rgb(18, 32, 48);
+
+  --color-amber-500: rgb(45, 212, 191);
+  --color-amber-600: rgb(20, 184, 166);
+  --color-amber-700: rgb(13, 148, 136);
+  --color-amber-400: rgb(94, 234, 212);
+  --color-amber-950: rgb(13, 22, 33);
+  --color-amber-900: rgb(18, 32, 48);
+
+  --color-yellow-500: rgb(45, 212, 191);
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: radial-gradient(1200px 700px at 15% -10%, rgba(28, 166, 155, 0.08), transparent 60%),
+    radial-gradient(900px 600px at 90% 15%, rgba(235, 222, 200, 0.22), transparent 55%),
+    rgb(247, 247, 245);
+  color: rgb(20, 20, 20);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+html.dark body {
+  background: radial-gradient(1200px 700px at 15% -10%, rgba(45, 212, 191, 0.12), transparent 60%),
+    radial-gradient(900px 600px at 90% 15%, rgba(30, 41, 59, 0.6), transparent 55%),
+    rgb(10, 15, 26);
+  color: rgb(238, 242, 250);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+/* Custom visual scrollbar design for scroll blocks */
+.scrollbar-thin::-webkit-scrollbar {
+  width: 4px;
+}
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: rgba(20, 20, 20, 0.05);
+  border-radius: 999px;
+}
+html.dark .scrollbar-thin::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: rgba(28, 166, 155, 0.3); /* Accent teal */
+  border-radius: 999px;
+}
+html.dark .scrollbar-thin::-webkit-scrollbar-thumb {
+  background: rgba(45, 212, 191, 0.4);
+}
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: rgba(28, 166, 155, 0.6);
+}
+
+/* Scrollbar none utility */
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

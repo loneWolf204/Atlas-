@@ -1,0 +1,10 @@
+{
+  "name": "Atlas",
+  "description": "Zimbabwe's premier local tourism marketplace. Experience Zimbabwean travel through Instagram-like short reels, discover hand-crafted tours from certified local operators, book online with real-time EcoCash support, and utilize Gemini AI for custom trip itineraries, travel discovery, and live Zimbabwe travel news grounding.",
+  "requestFramePermissions": [
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
